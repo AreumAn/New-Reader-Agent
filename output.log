@@ -1,0 +1,564 @@
+╭────────────────────────────────────────────────── Crew Execution Started ──────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Crew Execution Started                                                                                                    │
+│  Name: crew                                                                                                                │
+│  ID: 7fbe87ad-b991-489d-90a5-4ad5fc9c8030                                                                                  │
+│  Tool Args:                                                                                                                │
+│                                                                                                                            │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+🚀 Crew: crew
+└── 📋 Task: content_harvesting_task (ID: 5f5b9a4b-70aa-41ac-8574-fd15377e2535)
+    Status: Executing Task...╭───────────────────────────────────────────────────── 🤖 Agent Started ─────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Agent: Senior News Intelligence Specialist                                                                                │
+│                                                                                                                            │
+│  Task: Collect recent news articles based on interest rates in the US.                                                     │
+│  Steps include: 1. Use the search tool to search for recent news articles about interest rates in the US 2. From the       │
+│  search results, identify URLs from credible sources.                                                                      │
+│  3. **IMPORTANT: Only select actual article pages, not topic hubs or tag listings**                                        │
+│    You must filter out any URLs that are likely to be:                                                                     │
+│    - Topic/tag/section index pages (e.g., URLs containing "/tag/", "/topic/", "/hub/", "/section/", "/category/")          │
+│    - Pages with no unique headline or timestamp                                                                            │
+│    - Pages that only contain a list of other stories or links                                                              │
+│    ✅ Acceptable article URLs:                                                                                             │
+│    - Should contain a full article with body text                                                                          │
+│    - Should have a clear headline and publication date                                                                     │
+│    - Often include slugs like `/2023/10/.../story-title` or unique story IDs                                               │
+│    ❌ Reject the following types of URLs:                                                                                  │
+│    - https://www.nytimes.com/topic/                                                                                        │
+│    - https://apnews.com/hub                                                                                                │
+│    - https://aljazeera.com/tag                                                                                             │
+│    These are topic collections, not individual articles.                                                                   │
+│                                                                                                                            │
+│  4. For each **accepted** article URL:                                                                                     │
+│    - Use the scrape tool to extract the full article content from the URL                                                  │
+│    - Extract metadata: title, source, publication date and complete article text.                                          │
+│                                                                                                                            │
+│  5. Apply intelligent filtering to remove:                                                                                 │
+│    - Articles shorter than 200 words                                                                                       │
+│    - Articles older than 48 hours (unless specifically relevant)                                                           │
+│    - Pages that failed to scrape or contain no substantial content                                                         │
+│                                                                                                                            │
+│  6. Classify each article into appropriate topic categories (Tech, Politics, Business, Science, Health, Sports,            │
+│  International, etc.)                                                                                                      │
+│  7. Assign credibility scores (1-10) based on source reputation and content quality                                        │
+│  8. Assign relevance scores (1-10) based on how well the article matches the requested interest rates in the US            │
+│                                                                                                                            │
+│                                                                                                                            │
+│  Current Date: 2025-09-12                                                                                                  │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+🚀 Crew: crew
+└── 📋 Task: content_harvesting_task (ID: 5f5b9a4b-70aa-41ac-8574-fd15377e2535)
+    Status: Executing Task...
+    └── 🔧 Used Search the internet with Serper (1)╭───────────────────────────────────────────────── 🔧 Agent Tool Execution ──────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Agent: Senior News Intelligence Specialist                                                                                │
+│                                                                                                                            │
+│  Thought: Action: Search the internet with Serper                                                                          │
+│                                                                                                                            │
+│  Using Tool: Search the internet with Serper                                                                               │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────── Tool Input ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  "{\"search_query\": \"recent news articles interest rates in the US\"}"                                                   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────── Tool Output ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  {'searchParameters': {'q': 'recent news articles interest rates in the US', 'type': 'search', 'num': 10, 'engine':        │
+│  'google'}, 'organic': [{'title': 'US Fed expected to cut rates amid cooling labour market ...', 'link':                   │
+│  'https://www.aljazeera.com/economy/2025/9/12/us-fed-expected-to-cut-rates-amid-cooling-labour-market-surging-inflation',  │
+│  'snippet': 'The benchmark interest rate has remained at 4.25 percent – 4.50 percent since December. So far, the Fed has   │
+│  held rates steady, saying the stance ...', 'position': 1}, {'title': 'US inflation rises ahead of key interest rate       │
+│  decision', 'link': 'https://www.bbc.com/news/articles/c89dxl7nw7yo', 'snippet': 'The Fed is widely expected to cut        │
+│  interest rates next week by a quarter of a percentage point. The new data is unlikely to derail those ...', 'position':   │
+│  2}, {'title': "$7 trillion 'wall of cash' worry coming for market once Fed ...", 'link':                                  │
+│  'https://www.cnbc.com/2025/09/12/7-trillion-cash-money-market-yields-fed-interest-rate-cuts.html', 'snippet': 'Crane      │
+│  says even if rates move down to 3%, by no means assured since 100 basis points of Fed rate cuts is seen by many as        │
+│  aggressive barring a ...', 'position': 3}, {'title': 'Morgan Stanley, Deutsche Bank expect three US interest ...',        │
+│  'link':                                                                                                                   │
+│  'https://www.reuters.com/business/morgan-stanley-deutsche-bank-expect-three-us-interest-rate-cuts-this-year-2025-09-12/'  │
+│  , 'snippet': 'Traders have priced in a 95% chance of a 25-bps rate cut next week, according the CME FedWatch Tool, with   │
+│  a slim 5% chance of a deeper 50-bps ...', 'position': 4}, {'title': 'The Fed Has All The Data It Needs To Cut Interest    │
+│  Rates ...', 'link': 'https://www.investopedia.com/federal-reserve-interest-rates-jobless-claims-cpi-11807935',            │
+│  'snippet': 'Fed officials have held interest rates steady since January, keeping borrowing costs high in an effort to     │
+│  wrestle inflation down to the central ...', 'position': 5}, {'title': 'Interest Rates', 'link':                           │
+│  'https://www.nytimes.com/topic/subject/interest-rates', 's...                                                             │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Scraping the URL: https://www.aljazeera.com/economy/2025/9/12/us-fed-expected-to-cut-rates-amid-cooling-labour-market-surging-inflation
+Scraping the URL: https://www.aljazeera.com/economy/2025/9/12/us-fed-expected-to-cut-rates-amid-cooling-labour-market-surging-inflation
+🚀 Crew: crew
+└── 📋 Task: content_harvesting_task (ID: 5f5b9a4b-70aa-41ac-8574-fd15377e2535)
+    Status: Executing Task...
+    ├── 🔧 Used Search the internet with Serper (1)
+    └── 🔧 Used scrape_tool (1)╭───────────────────────────────────────────────── 🔧 Agent Tool Execution ──────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Agent: Senior News Intelligence Specialist                                                                                │
+│                                                                                                                            │
+│  Thought: Thought: I need to filter the URLs to select only those that lead to individual articles rather than topic hubs  │
+│  or collections.                                                                                                           │
+│  ## Filtered Article URLs                                                                                                  │
+│  1. **[US Fed expected to cut rates amid cooling labour                                                                    │
+│  market](https://www.aljazeera.com/economy/2025/9/12/us-fed-expected-to-cut-rates-amid-cooling-labour-market-surging-infl  │
+│  ation)**                                                                                                                  │
+│  2. **[US inflation rises ahead of key interest rate decision](https://www.bbc.com/news/articles/c89dxl7nw7yo)**           │
+│  3. **[$7 trillion 'wall of cash' worry coming for market once Fed                                                         │
+│  ...](https://www.cnbc.com/2025/09/12/7-trillion-cash-money-market-yields-fed-interest-rate-cuts.html)**                   │
+│  4. **[Morgan Stanley, Deutsche Bank expect three US interest                                                              │
+│  ...](https://www.reuters.com/business/morgan-stanley-deutsche-bank-expect-three-us-interest-rate-cuts-this-year-2025-09-  │
+│  12/)**                                                                                                                    │
+│  5. **[The Fed Has All The Data It Needs To Cut Interest Rates                                                             │
+│  ...](https://www.investopedia.com/federal-reserve-interest-rates-jobless-claims-cpi-11807935)**                           │
+│  6. **[Inflation climbed in August as Trump's tariffs                                                                      │
+│  intensified](https://abcnews.go.com/Business/inflation-expected-climbed-august-fed-weighs-interest-rate/story?id=1254365  │
+│  82)**                                                                                                                     │
+│  7. **[September Fed rate cut a done deal, at least one more to                                                            │
+│  ...](https://www.reuters.com/business/september-fed-rate-cut-done-deal-least-one-more-follow-by-year-end-reuters-poll-20  │
+│  25-09-11/)**                                                                                                              │
+│  8. **[Wall Street rallies as a cut to interest rates next week looks                                                      │
+│  ...](https://apnews.com/article/japan-ai-softbank-us-inflation-6282d4f5c34934ddc55d8a134f0f1f72)**                        │
+│  Thought: I will now scrape these URLs to extract the relevant metadata and article content.                               │
+│  ### Scraping Article Content                                                                                              │
+│  I will proceed to scrape each selected URL.                                                                               │
+│  **Processing the first URL...**                                                                                           │
+│                                                                                                                            │
+│  Using Tool: scrape_tool                                                                                                   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────── Tool Input ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  "{\"url\":                                                                                                                │
+│  \"https://www.aljazeera.com/economy/2025/9/12/us-fed-expected-to-cut-rates-amid-cooling-labour-market-surging-inflation\  │
+│  "}"                                                                                                                       │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────── Tool Output ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  US Fed expected to cut rates amid cooling labour market, surging inflation | Donald Trump News | Al Jazeera               │
+│                                                                                                                            │
+│    Advertisement  US President Donald Trump has continually put pressure on Der Reserve chair Jerome Powell to cut rates   │
+│  but economists argue market conditions, not political pressure now fuel the need for rate cuts [File: Carlos              │
+│  Barria/Reuters] By  Andy Hirschfeld Published On 12 Sep 2025 12 Sep 2025 Share Save Save articles to read later and       │
+│  create your own reading list. New York, USA –  Next week, the United States Federal Reserve will hold a two-day policy    │
+│  meeting to decide whether to lower interest rates. The meeting follows a months-long pause in rates and comes amid        │
+│  heightened pressure on the central bank. Recommended Stories   list of 4 items list 1 of 4 UN General Assembly backs      │
+│  two-state push for Israel and Palestine list 2 of 4 Will Canelo vs Crawford be one of the biggest fights in Las Vegas     │
+│  history? list 3 of 4 What’s fuelling political violence in the United States? list 4 of 4 Albania appoints AI bot         │
+│  ‘minister’ to fight corruption in world first end of list US President Donald Trump recently dismissed Federal Reserve    │
+│  Governor Lisa Cook on allegations of mortgage fraud, which  she is contesting in court , and has escalated his loud and   │
+│  repeated criticism of Fed Chair Jerome Powell. The Fed, which emphasises its independence from political influence, will  │
+│  weigh new economic data as it considers its next move. The benchmark interest rate has remained at 4.25 percent – 4.50    │
+│  percent since December. So far, the Fed  has held rates steady , saying the stance preserves flexibility to respond to    │
+│  economic shocks tied to shifting trade policy. But many economists now believe a rate cut is imminent. They point to      │
+│  signs of a cooling labour market and tariff-related pressure on inflation as factors that could support lowering rates,   │
+│  not political pressure. “I think that the Fed has  made it pretty clear that they’re going to cut rates  in September,    │
+│  and ...                                                                                                                   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Scraping the URL: https://www.bbc.com/news/articles/c89dxl7nw7yo
+Scraping the URL: https://www.bbc.com/news/articles/c89dxl7nw7yo
+🚀 Crew: crew
+└── 📋 Task: content_harvesting_task (ID: 5f5b9a4b-70aa-41ac-8574-fd15377e2535)
+    Status: Executing Task...
+    ├── 🔧 Used Search the internet with Serper (1)
+    ├── 🔧 Used scrape_tool (1)
+    └── 🔧 Used scrape_tool (2)╭───────────────────────────────────────────────── 🔧 Agent Tool Execution ──────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Agent: Senior News Intelligence Specialist                                                                                │
+│                                                                                                                            │
+│  Thought: Thought: I will continue scraping the remaining article URLs to collect the complete content and metadata for    │
+│  accurate reporting.                                                                                                       │
+│  **Processing the second URL...**                                                                                          │
+│                                                                                                                            │
+│  Using Tool: scrape_tool                                                                                                   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────── Tool Input ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  "{\"url\": \"https://www.bbc.com/news/articles/c89dxl7nw7yo\"}"                                                           │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────── Tool Output ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  US inflation rises ahead of key interest rate decision Skip to content Advertisement Advertisement US inflation rises     │
+│  ahead of key interest rate decision 1 day ago Danielle Kaye Business reporter Reuters US inflation rose in August at the  │
+│  fastest pace since the beginning of the year ahead of a key Federal Reserve meeting where it will decide whether to cut   │
+│  or hold interest rates. Consumer prices increased 2.9% in the year to August,  up from 2.7% the previous month ,          │
+│  according to the latest figures from the US Labor Department as the cost of cars, household furnishings and grocery       │
+│  staples like tomatoes and beef all rose. The US central bank has kept interest rates unchanged since last year as         │
+│  policymakers continued to monitor the effect of President Donald Trump's import tariffs on consumer prices.  Trump and    │
+│  some of his allies have attacked the Fed for not cutting rates at the same pace as other central banks in, for example,   │
+│  the UK and Europe.  The Fed is widely expected to cut interest rates next week by a quarter of a percentage point. The    │
+│  new data is unlikely to derail those forecasts but the uptick in inflation is poised to keep policymakers cautious as     │
+│  they weigh rate cuts in the months ahead.  "President Donald Trump's inflationary policies - tariffs and restrictive      │
+│  immigration measures - are gradually showing up in the hard data and continue to erode consumers' purchasing power,"      │
+│  said Atakan Bakiskan, US economist at banking group Berenberg. Trump has dismissed concerns that his policies will drive  │
+│  up prices or weigh on the economy. Since Trump latest tariffs took effect last month, most goods entering the US face     │
+│  taxes of between 10% and 50%, depending on their origin. The price of tariff-sensitive products - such as clothing and    │
+│  household goods -  inched up last month in a sign that more businesses might be passing on costs to consumers.            │
+│  Economists noted that the uptick in food prices, which tend to be volatile, might also be driven in part by Trump ad...   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Scraping the URL: https://www.cnbc.com/2025/09/12/7-trillion-cash-money-market-yields-fed-interest-rate-cuts.html
+Scraping the URL: https://www.cnbc.com/2025/09/12/7-trillion-cash-money-market-yields-fed-interest-rate-cuts.html
+🚀 Crew: crew
+└── 📋 Task: content_harvesting_task (ID: 5f5b9a4b-70aa-41ac-8574-fd15377e2535)
+    Status: Executing Task...
+    ├── 🔧 Used Search the internet with Serper (1)
+    ├── 🔧 Used scrape_tool (1)
+    ├── 🔧 Used scrape_tool (2)
+    └── 🔧 Used scrape_tool (3)╭───────────────────────────────────────────────── 🔧 Agent Tool Execution ──────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Agent: Senior News Intelligence Specialist                                                                                │
+│                                                                                                                            │
+│  Thought: Thought: I will continue scraping the remaining article URLs to collect the complete content and metadata for    │
+│  accurate reporting.                                                                                                       │
+│  **Processing the third URL...**                                                                                           │
+│                                                                                                                            │
+│  Using Tool: scrape_tool                                                                                                   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────── Tool Input ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  "{\"url\": \"https://www.cnbc.com/2025/09/12/7-trillion-cash-money-market-yields-fed-interest-rate-cuts.html\"}"          │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────── Tool Output ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  $7 trillion 'wall of cash' worry coming for market once Fed cuts start                                                    │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│   Skip Navigation $7 trillion ‘wall of cash’ worry is looming for investors once Fed interest rate cuts start Share        │
+│  Markets Business Investing Tech Politics Video Watchlist Investing Club PRO Livestream Key Points Investors who parked    │
+│  cash in money market funds and other high-yield savings accounts have benefitted from the interest rate hikes of recent   │
+│  years. There is over $7 trillion in cash-equivalent investments that have offered an attractive return for no market      │
+│  risk, and while much of that money is institutional or emergency funds savings, some shift out of cash-equivalent assets  │
+│  can be expected as the Fed begins to cut rates. But Wall Street’s “wall of cash” theory, which contends lower interest    │
+│  rates will lead to a flood of cash into stocks and drive a new rally, has been debunked many times. watch now VIDEO 7:02  │
+│  07:02 Active ETFs draw in younger investors ETF Edge This may not be an era in which Americans are awash in physical      │
+│  currency fattening their wallets, but we are awash in cash parked inside accounts that have been  generating attractive   │
+│  yields  thanks to Federal Reserve interest rate hikes to combat inflation. There is a record amount of cash in money      │
+│  market funds, roughly $7.6 trillion,  according to Crane Data . But as the  Federal Reserve prepares to cut rates  for    │
+│  the first time in a year, maybe by as much as 50 basis points — a policy shift that will, over time, reduce the yields    │
+│  on risk-free cash-equivalent investments —  market attention has shifted  to whether that cash will be on the move. At    │
+│  the most extreme, Wall Street’s so-called “wall of cash” theory — which claims that all that cash on the move can create  │
+│  its own stock market rally — has been debunked about as many times as it has been offered. At the very least, it is a     │
+│  significant moment of change in Federal Reserve rate policy. The  l...                                                    │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Scraping the URL: https://www.reuters.com/business/morgan-stanley-deutsche-bank-expect-three-us-interest-rate-cuts-this-year-2025-09-12/
+Scraping the URL: https://www.reuters.com/business/morgan-stanley-deutsche-bank-expect-three-us-interest-rate-cuts-this-year-2025-09-12/
+🚀 Crew: crew
+└── 📋 Task: content_harvesting_task (ID: 5f5b9a4b-70aa-41ac-8574-fd15377e2535)
+    Status: Executing Task...
+    ├── 🔧 Used Search the internet with Serper (1)
+    ├── 🔧 Used scrape_tool (1)
+    ├── 🔧 Used scrape_tool (2)
+    ├── 🔧 Used scrape_tool (3)
+    └── 🔧 Used scrape_tool (4)╭───────────────────────────────────────────────── 🔧 Agent Tool Execution ──────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Agent: Senior News Intelligence Specialist                                                                                │
+│                                                                                                                            │
+│  Thought: Thought: I will proceed to scrape the next article URL for complete content and metadata.                        │
+│  **Processing the fourth URL...**                                                                                          │
+│                                                                                                                            │
+│  Using Tool: scrape_tool                                                                                                   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────── Tool Input ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  "{\"url\":                                                                                                                │
+│  \"https://www.reuters.com/business/morgan-stanley-deutsche-bank-expect-three-us-interest-rate-cuts-this-year-2025-09-12/  │
+│  \"}"                                                                                                                      │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────── Tool Output ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  reuters.com                                                                                                               │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Scraping the URL: https://www.investopedia.com/federal-reserve-interest-rates-jobless-claims-cpi-11807935
+Scraping the URL: https://www.investopedia.com/federal-reserve-interest-rates-jobless-claims-cpi-11807935
+🚀 Crew: crew
+└── 📋 Task: content_harvesting_task (ID: 5f5b9a4b-70aa-41ac-8574-fd15377e2535)
+    Status: Executing Task...
+    ├── 🔧 Used Search the internet with Serper (1)
+    ├── 🔧 Used scrape_tool (1)
+    ├── 🔧 Used scrape_tool (2)
+    ├── 🔧 Used scrape_tool (3)
+    ├── 🔧 Used scrape_tool (4)
+    └── 🔧 Used scrape_tool (5)╭───────────────────────────────────────────────── 🔧 Agent Tool Execution ──────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  Agent: Senior News Intelligence Specialist                                                                                │
+│                                                                                                                            │
+│  Thought: Thought: The scraping process for the previously selected article URLs is still ongoing. I will continue         │
+│  scraping the next URLs for content and metadata.                                                                          │
+│  **Processing the fifth URL...**                                                                                           │
+│                                                                                                                            │
+│  Using Tool: scrape_tool                                                                                                   │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────── Tool Input ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│  "{\"url\": \"https://www.investopedia.com/federal-reserve-interest-rates-jobless-claims-cpi-11807935\"}"                  │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────── Tool Output ────────────────────────────────────────────────────────╮
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│   The Fed Has All The Data It Needs To Cut Interest Rates Next Week                                                        │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│   Top Stories                                                                                                              │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│   US Markets: Stocks Finish Week With Gains                                                                                │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│   Why Tesla's Stock Is Moving Toward Break-Even for 2025                                                                   │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│   Will Courts Force Big Tariff Revenue Refunds?                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│   Two Big Banks Just Raised Their S&P 500 Targets                                                                          │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│     Raphael Bostic and his fellow Fed voters are expected to put their focus on the labor market at their meeting next     │
+│  week.                                                                                                                     │
+│   Andi Rice / Bloomberg via Getty Images                                                                                   │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│                                                                                                                            │
+│     Key Takeaways                                                                                                          │
+│   The Federal Reserve is tasked with keeping inflation low and employment high. Investors are certain the Fed will cut     │
+│  rates at its meeting next week after two reports Thursday. Thursday's inflation report showed inflation ticked up in      │
+│  line with expectations. Experts say it's unlikely to be a large enough move to deter the Federal Reserve from lowering    │
+│  interest rates next week. The number of jobless claims added to concerns about the weak labor market.                     │
+│                                                                                                                            │
+│    Inflation stayed hot in August, but not hot enough to discourage the Federal Reserve from cutting its key interest      │
+│  rate next week as widely expected.                                                                                        │
+│  Thursday's report on consumer prices showed  inflation rising farther away  from the Fed's goal of a 2% annual rate, but  │
+│  not fast enough to override the central bank's other main concern: the faltering job market. A separate report from the   │
+│  Department of Labor showed 263,000 people filed for unemployment last week, the most in nearly four years. 1              │
+│  Those were the last major pieces of economic data the Fed will see before Wednesday. The central bank's policy committee  │
+│  is set to decide  how to adjust its key fed funds rate , which influences borrowing costs on all kinds of loans.          │
+│                                                                                                                            │
+│                                                                                                                            │
+│    "The Federal Reserve is in a difficult situation as the new data this morning show signs t...                           │
+│                                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Scraping the URL: https://abcnews.go.com/Business/inflation-expected-climbed-august-fed-weighs-interest-rate/story?id=125436582
+Scraping the URL: https://abcnews.go.com/Business/inflation-expected-climbed-august-fed-weighs-interest-rate/story?id=125436582
+Traceback (most recent call last):
+  File "/Users/areuman/Documents/study/news-reader-agent/main.py", line 59, in <module>
+    NewsReaderAgent().crew().kickoff(inputs={"topic": "interest rates in the US"})
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/crew.py", line 662, in kickoff
+    result = self._run_sequential_process()
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/crew.py", line 776, in _run_sequential_process
+    return self._execute_tasks(self.tasks)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/crew.py", line 879, in _execute_tasks
+    task_output = task.execute_sync(
+        agent=agent_to_use,
+        context=context,
+        tools=cast(List[BaseTool], tools_for_task),
+    )
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/task.py", line 381, in execute_sync
+    return self._execute_core(agent, context, tools)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/task.py", line 445, in _execute_core
+    result = agent.execute_task(
+        task=self,
+        context=context,
+        tools=tools,
+    )
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/agent.py", line 451, in execute_task
+    result = self._execute_without_timeout(task_prompt, task)
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/agent.py", line 547, in _execute_without_timeout
+    return self.agent_executor.invoke(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        {
+        ^
+    ...<4 lines>...
+        }
+        ^
+    )["output"]
+    ^
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/agents/crew_agent_executor.py", line 114, in invoke
+    formatted_answer = self._invoke_loop()
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/agents/crew_agent_executor.py", line 176, in _invoke_loop
+    tool_result = execute_tool_and_check_finality(
+        agent_action=formatted_answer,
+    ...<8 lines>...
+        function_calling_llm=self.function_calling_llm,
+    )
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/utilities/tool_utils.py", line 77, in execute_tool_and_check_finality
+    tool_result = tool_usage.use(tool_calling, agent_action.text)
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/tools/tool_usage.py", line 144, in use
+    return f"{self._use(tool_string=tool_string, tool=tool, calling=calling)}"
+              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/tools/tool_usage.py", line 240, in _use
+    result = tool.invoke(input=arguments)
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/tools/structured_tool.py", line 285, in invoke
+    result = self.func(**parsed_args, **kwargs)
+  File "/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/crewai/tools/base_tool.py", line 222, in _run
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/areuman/Documents/study/news-reader-agent/tools.py", line 24, in scrape_tool
+    time.sleep(5)
+    ~~~~~~~~~~^^^
+KeyboardInterrupt
+/Users/areuman/Documents/study/news-reader-agent/.venv/lib/python3.13/site-packages/litellm/llms/custom_httpx/async_client_cleanup.py:66: DeprecationWarning: There is no current event loop
+  loop = asyncio.get_event_loop()
